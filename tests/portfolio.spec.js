@@ -63,6 +63,7 @@ test('homepage: story-led structure, proof, navigation and metadata', async ({ p
   await expect(page.locator('#results .case-card h3')).toHaveCount(4);
   await expect(page.locator('#results .section-head a')).toHaveCount(0);
   await expect(page.locator('#results .eyebrow').first()).toHaveText('Selected results');
+  await expect(page.locator('#about .timeline')).toContainText('Intermediate Channel Marketing Specialist (Paid Media)');
   const fit = await page.locator('#results .case-media .case-img').evaluateAll((imgs) => imgs.map((i) => { const r = i.getBoundingClientRect(), p = i.parentElement.getBoundingClientRect(); return r.width <= p.width + 1 && r.height <= p.height + 1; }));
   expect(fit.every(Boolean)).toBe(true);
   await expect(page.locator('.hero-row')).toHaveCount(0);

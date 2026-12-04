@@ -158,7 +158,7 @@ export const about = {
 };
 
 export const career = [
-  { when: 'January 2025 to October 2026', org: 'Aegon, Langley, BC', text: 'Intermediate Channel Marketing Specialist. Connected CRM data to bidding for the in-house paid media team.', icon: 'building', featured: true },
+  { when: 'January 2025 to October 2026', org: 'Aegon, Langley, BC', text: 'Intermediate Channel Marketing Specialist (Paid Media). Connected CRM data to bidding for the in-house paid media team.', icon: 'building', featured: true },
   { when: 'July 2023 to October 2024', org: 'University Canada West', text: 'I moved to Vancouver for an MBA to understand the business decisions behind a media brief.', icon: 'cap' },
   { when: 'January to August 2023', org: 'Kites Global', text: 'I owned four accounts and learned to explain what each client’s spend brought in.', icon: 'briefcase', featured: true },
   { when: 'July to December 2022', org: 'Enfection', text: 'My first agency role taught me to build campaigns and check the details across markets.', icon: 'spark' },
