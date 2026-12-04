@@ -1,8 +1,9 @@
 # Public career facts
 
-Source of truth (27 November 2026): Andrew’s Drive masters, copied unchanged into `public/documents/`:
-- Résumé: `My Drive/Career Development/Resume/2026-11-27_Fonseka_Resume_Master-Design.pdf` → `Andrew_Fonseka_Resume.pdf`
-- Portfolio: `My Drive/Career Development/Portfolio/2026-11-27_Fonseka_Portfolio_Paid-Media.pdf` → `Andrew_Fonseka_Portfolio.pdf`
+Source of truth (4 December 2026): Andrew’s Drive masters, copied unchanged into `public/documents/`:
+- Résumé: `My Drive/Career Development/Resume/2026-12-04_Fonseka_Resume_Agency-Design.pdf` → `Andrew_Fonseka_Resume.pdf`
+- Portfolio: `My Drive/Career Development/Portfolio/2026-12-04_Fonseka_Portfolio_Paid-Media.pdf` → `Andrew_Fonseka_Portfolio.pdf`
+These were edited directly as PDFs on 4 Dec 2026 (no HTML source exists): certifications, résumé toolkit AI line, portfolio page 7 (Now card removed, Learning now → Governed) and page 8 chips.
 
 The site’s wording in `src/content/v4.js` (v3.js before the 3 Dec 2026 redesign), `src/pages/index.astro` and `src/pages/case-studies/[slug].astro` follows these PDFs. Andrew confirmed on 26 November 2026 that the Aegon figures in them are cleared to share and that the PDFs keep his phone, location and availability.
 
