@@ -143,8 +143,8 @@ export const toolGroups = [
 export const certifications = [
   ['Google Ads Search', 'Google, 2026', 'google-icon'],
   ['Google Ads Measurement', 'Google, 2026', 'google-icon'],
-  ['Meta Marketing Analytics', 'Professional Certificate, Coursera', 'meta-icon'],
-  ['HubSpot Inbound Marketing', 'HubSpot, 2024', 'hubspot-symbol'],
+  ['Marketing Analytics with Meta', 'Meta, Coursera, 2024', 'meta-icon'],
+  ['HubSpot Inbound Marketing', 'HubSpot, 2026', 'hubspot-symbol'],
 ];
 
 export const about = {
