@@ -6,6 +6,12 @@ Source of truth (27 November 2026): Andrew’s Drive masters, copied unchanged i
 
 The site’s wording in `src/content/v3.js`, `src/pages/index.astro` and `src/pages/case-studies/[slug].astro` follows these PDFs. Andrew confirmed on 26 November 2026 that the Aegon figures in them are cleared to share and that the PDFs keep his phone, location and availability.
 
+## Aegon results are confidential (3 December 2026)
+
+Andrew’s NDA covers Aegon’s results. On every page, PDF and profile, show them as direction only: cost per lead down at flat spend, qualified-lead rate up, applications up, Meta Event Match Quality up (H2 2025 vs. H1 2026, same spend), with the note that figures are confidential under his NDA. Never publish −15%, +17 pts, +22%, 2×, EMQ 5.5 or 7.0, 22 colleagues, ~200 campaigns, ~12 working days, 50+ products, 20–25 campaigns, multi-million-dollar budget or seven-figure LinkedIn channel. The builder is “adopted across the team”. Andrew co-managed LinkedIn. Older rows below that quote these figures are superseded.
+
+Source of truth from 3 December 2026: Andrew’s new PDFs (`Andrew Fonseka paid media resume.pdf`, `Andrew Fonseka paid media portfolio.pdf`), copied unchanged to `public/documents/`. They also drop the Pan Asia “~2.4× prior volume” claim (the bank’s earlier media wasn’t traced the same way) and the Godrej “~11.7× per ad dollar” ratio.
+
 ## Corrections applied to the 25 November masters
 
 | Topic | Correct public wording |

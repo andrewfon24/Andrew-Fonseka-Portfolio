@@ -16,7 +16,7 @@ The site helps agency and in-house hiring managers decide whether to interview A
 ## Editorial decisions (26 November 2026)
 
 - Andrew’s Drive résumé and portfolio (dated 27 Nov) are the source of truth, and LinkedIn follows the same rules (see the 27 Nov table in docs/career-facts.md). The site copy follows them; see docs/career-facts.md. Aegon figures are cleared to share.
-- Aegon comparison wording is “H2 2025 to H1 2026”; Meta EMQ is 5.5 to 7.0. Never use “H1 to H2 2026” or 7.8.
+- Aegon results are confidential under Andrew’s NDA (3 Dec 2026): direction only, no figures, with the NDA note; see `docs/career-facts.md`. Comparison wording is “H2 2025 vs. H1 2026”.
 - Freelance work (Saudi university, DIMO Academy) and the B2B apparel account stay removed. `/case-studies/university/` and `/case-studies/dats/` redirect to `/#results` in `vercel.json`.
 - Homepage order: hero, four-metric strip, Results (Aegon, then Kites Global: Pan Asia Bank, Godrej, Petmart), Approach, About, Toolkit, References, contact. Navigation: Results, Approach, About, References, Contact.
 - Hero: eyebrow “Andrew Fonseka, MBA · Paid Media Specialist”, headline “Most ad reports stop at the click. Mine start there.”, one-liner “Paid media measured to the sale, with the automation to run it at scale.”, “Contact me” and “View résumé (PDF)”, then “Based in Greater Vancouver. Open to paid media roles.” Contact heading “Let’s talk about what happens after the click.” addresses agencies first, then in-house teams. No phone on the site.

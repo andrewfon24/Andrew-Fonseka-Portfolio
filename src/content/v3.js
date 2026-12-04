@@ -16,13 +16,14 @@ export const profile = {
 export const brand = (file) => `/images/brands/${file}.svg`;
 
 // Aegon comparison window, written the same way on the site and in the PDFs.
+// Aegon results are confidential under Andrew's NDA: direction only, never figures.
 export const periods = { aegon: 'H2 2025 to H1 2026' };
 
 export const metrics = [
-  { value: '−15%', label: 'cost per lead at flat spend', source: 'Aegon, H2 2025 to H1 2026', href: '/case-studies/aegon/', lead: true },
-  { value: '+17 pts', label: 'qualified lead rate', source: 'Aegon, H2 2025 to H1 2026', href: '/case-studies/aegon/' },
-  { value: '259', label: 'funded gold loans', source: 'Pan Asia Bank, ~2.4× prior monthly volume', href: '/case-studies/panasia/' },
-  { value: '22', label: 'colleagues used my campaign builder', source: 'Aegon, ~200 campaigns launched', href: '/case-studies/aegon/' },
+  { value: '259', label: 'funded gold loans traced to ads', source: 'Pan Asia Bank, 2023', href: '/case-studies/panasia/', lead: true },
+  { value: 'US$97', label: 'media cost per funded loan', source: 'Pan Asia Bank, 2023', href: '/case-studies/panasia/' },
+  { value: '~US$350K', label: 'promo-code-tracked sales', source: 'Godrej, 2023, on US$30K media', href: '/case-studies/godrej/' },
+  { value: '4:1', label: 'ROAS on Shopping and PMax', source: 'Petmart, 2023', href: '/case-studies/petmart/' },
 ];
 
 // Toolkit: Andrew's broader working stack (27 Nov 2026), wider than the portfolio PDF's list.
@@ -47,7 +48,7 @@ export const certifications = [
 ];
 
 export const career = [
-  { years: '2025 to 2026', org: 'Aegon, Langley, BC', role: 'Intermediate Channel Marketing Specialist (Paid Media). 50+ insurance and investment products in Canada and the U.S. Connected the CRM to bidding.', icon: 'building', current: true },
+  { years: '2025 to 2026', org: 'Aegon, Langley, BC', role: 'Intermediate Channel Marketing Specialist (Paid Media). Insurance and investment products in Canada and the U.S. Connected the CRM to bidding.', icon: 'building', current: true },
   { years: '2023 to 2024', org: 'University Canada West, Vancouver', role: 'MBA. Moved to Canada and completed my MBA, July 2023 to October 2024.', icon: 'cap' },
   { years: '2023', org: 'Kites Global, Colombo', role: 'Digital Marketing Strategist. Ran four client accounts. Learned to judge campaigns by sales, not leads.', icon: 'briefcase' },
   { years: '2022', org: 'Enfection, Colombo', role: 'Digital Marketing Intern. Shopping, Performance Max and Discovery for CDB Bank, Costa Coffee Singapore and Keells.', icon: 'spark' },
@@ -68,7 +69,7 @@ export const stories = [
     meta: 'Aegon, insurance and investments, Google, Meta and LinkedIn, Canada and U.S., 2025 to 2026',
     title: 'First, make the numbers match. Then make them grow.',
     lede: 'Three platforms counted leads three different ways, and none of them agreed with HubSpot. I fixed the count, taught bidding what a good lead looks like, and then fixed the leads themselves.',
-    description: 'How Andrew Fonseka cut cost per lead 15% at flat spend and raised the qualified lead rate 17 percentage points for Aegon (H2 2025 to H1 2026) by connecting HubSpot to Google, Meta and LinkedIn bidding.',
+    description: 'How Andrew Fonseka connected HubSpot to Google, Meta and LinkedIn bidding at Aegon, lowering cost per lead at flat spend while lifting lead quality and applications.',
     next: { id: 'panasia', teaser: 'When the scoreboard is a funded loan, not a lead' },
   },
   {
@@ -78,7 +79,7 @@ export const stories = [
     meta: 'Pan Asia Bank, banking, Meta and Google, Sri Lanka, February to June 2023',
     title: 'Gold in a drawer earns nothing. That was the idea.',
     lede: 'The bank needed funded gold loans. Cost per lead was the easy scoreboard, but a lead isn’t a loan, so I moved the budget toward the leads that became loans.',
-    description: 'How Andrew Fonseka helped Pan Asia Bank fund 259 gold loans at US$97 of media each, about 2.4 times its prior monthly volume.',
+    description: 'How Andrew Fonseka helped Pan Asia Bank fund 259 ad-traced gold loans at US$97 of media each.',
     next: { id: 'godrej', teaser: 'One joke on a crowded beauty shelf' },
   },
   {

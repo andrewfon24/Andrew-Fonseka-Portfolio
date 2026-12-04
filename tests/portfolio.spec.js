@@ -30,8 +30,8 @@ test('homepage: role, proof, sections, navigation and metadata', async ({ page }
   await expect(page.locator('.hero .availability')).toHaveText('Based in Greater Vancouver. Open to paid media roles.');
   await expect(page.locator('.site-nav a')).toHaveText(['Results', 'Approach', 'About', 'References', 'Contact']);
   await expect(page.locator('.site-header .pill-fill')).toHaveAttribute('href', /^mailto:andrew@andrewfonseka.com/);
-  await expect(page.locator('.metric .stat-value')).toHaveText(['−15%', '+17 pts', '259', '22']);
-  await expect(page.locator('.metric small').first()).toHaveText('Aegon, H2 2025 to H1 2026');
+  await expect(page.locator('.metric .stat-value')).toHaveText(['259', 'US$97', '~US$350K', '4:1']);
+  await expect(page.locator('.metric small').first()).toHaveText('Pan Asia Bank, 2023');
   await expect(page.locator('#problems')).toHaveCount(0);
   await expect(page.locator('#results h2')).toHaveText('Agency experience. In-house discipline. Business outcomes.');
   await expect(page.locator('#approach h2')).toHaveText('Better signals. Better decisions.');
@@ -116,12 +116,16 @@ for (const slug of slugs) {
   });
 }
 
-test('Aegon case shows the corrected period and EMQ', async ({ page }) => {
-  await page.goto('/case-studies/aegon/');
-  await expect(page.locator('.case-article')).toContainText('Cost per lead, indexed (H2 2025 = 100)');
-  await expect(page.locator('.case-article')).toContainText('H1 2026, new form');
+test('Aegon results stay confidential: direction only, no figures', async ({ page }) => {
+  for (const path of ['/', '/case-studies/aegon/']) {
+    await page.goto(path);
+    const text = await page.locator('body').innerText();
+    for (const banned of ['−15%', '+17 pts', '+22%', '22 colleagues', '~200', '50+', 'seven-figure', 'multi-million', '5.5', '7.0']) {
+      expect(text, `${path} must not show ${banned}`).not.toContain(banned);
+    }
+  }
+  await expect(page.locator('.case-article')).toContainText('confidential under my NDA');
   await expect(page.locator('.case-article')).toContainText('Meta Event Match Quality');
-  await expect(page.locator('.case-article .bar-row strong').filter({ hasText: '7.0' })).toHaveCount(1);
 });
 
 test('every local link, image and document resolves; 404 recovers', async ({ page, request }) => {

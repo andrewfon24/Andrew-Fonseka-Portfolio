@@ -26,7 +26,7 @@ const id = s.id;
         <>
           <section class="case-section" aria-labelledby="c1">
             <h2 id="c1"><span class="n">1</span>Problem</h2>
-            <p>50+ insurance and investment products, 20 to 25 live campaigns and three platforms, each counting leads its own way, so totals didn’t line up with HubSpot. The goal was leads that become applicants, not just form fills.</p>
+            <p>Insurance and investment products across three platforms, each counting leads its own way, so totals didn’t line up with HubSpot. The goal was leads that become applicants, not just form fills.</p>
           </section>
           <section class="case-section" aria-labelledby="c2">
             <h2 id="c2"><span class="n">2</span>What I built</h2>
@@ -49,30 +49,25 @@ const id = s.id;
               <figcaption>Lead stages return to each platform as offline conversions, so bidding looks for people who resemble applicants</figcaption>
             </figure>
             <figure class="card case-figure">
-              <figcaption class="chart-title">Meta Event Match Quality, out of 10</figcaption>
-              <div class="bar-row"><span>Before the rebuild</span><span class="bar-track"><span class="bar" style="width:55%"></span><strong class="num">5.5</strong></span></div>
-              <div class="bar-row"><span>After</span><span class="bar-track"><span class="bar bar-blue" style="width:70%"></span><strong class="num">7.0</strong></span></div>
+              <figcaption class="chart-title">Meta Event Match Quality</figcaption>
+              <p style="margin:0;color:var(--ink);font-weight:500">Up after the tracking rebuild.</p>
               <p class="chart-note">Platform conversions now reconcile with HubSpot.</p>
             </figure>
           </section>
           <section class="case-section" aria-labelledby="c3">
             <h2 id="c3"><span class="n">3</span>What moved</h2>
             <div class="tiles">
-              <div class="tile is-lead"><span class="stat-value num">−15%</span><small>cost per lead at flat spend</small></div>
-              <div class="card tile"><span class="stat-value num">+17 pts</span><small>qualified lead rate</small></div>
-              <div class="card tile"><span class="stat-value num">+22%</span><small>applications</small></div>
-              <div class="card tile"><span class="stat-value num">2×</span><small>qualified-lead rate of the A/B test winner</small></div>
+              <div class="tile is-lead"><span class="stat-value">Down</span><small>cost per lead, at flat spend</small></div>
+              <div class="card tile"><span class="stat-value">Up</span><small>qualified-lead rate</small></div>
+              <div class="card tile"><span class="stat-value">Up</span><small>applications</small></div>
+              <div class="card tile"><span class="stat-value">Up</span><small>Meta Event Match Quality</small></div>
             </div>
-            <figure class="card case-figure">
-              <figcaption class="chart-title">Cost per lead, indexed (H2 2025 = 100)</figcaption>
-              <div class="bar-row"><span>H2 2025, old form</span><span class="bar-track"><span class="bar" style="width:88%"></span><strong class="num">100</strong></span></div>
-              <div class="bar-row"><span>H1 2026, new form</span><span class="bar-track"><span class="bar bar-blue" style="width:75%"></span><strong class="num">85</strong></span></div>
-              <p class="chart-note">H2 2025 to H1 2026. Same spend in both halves. Both halves de-duplicated and measured the same way.</p>
-            </figure>
+            <p>The A/B test winner, a new lead form, clearly beat the old one on qualified-lead rate. Meta Conversion Lift showed real incremental leads, but Meta over-credited low-intent placements.</p>
+            <p class="chart-note">H2 2025 vs. H1 2026, same spend. Aegon’s figures are confidential under my NDA, so results are shown as direction only. I’m glad to walk through the method in an interview.</p>
           </section>
           <section class="case-section" aria-labelledby="c-builder">
-            <h2 id="c-builder">The campaign builder 22 colleagues used</h2>
-            <p>Hand-built launches meant inconsistent names and UTMs, and slow manual compliance checks. I built a Google Apps Script campaign builder with AI-assisted coding, linked to Google Ads and Sheets via API. It turns one brief into naming, UTMs and A/B variants, then runs Quebec and U.S. compliance checks that the launcher and compliance sign off. I trained 22 colleagues to use it, and compliance rejections nearly disappeared.</p>
+            <h2 id="c-builder">The campaign builder the whole team adopted</h2>
+            <p>Hand-built launches meant inconsistent names and UTMs, and slow manual compliance checks. I built a Google Apps Script campaign builder with AI-assisted coding, linked to Google Ads and Sheets via API. It turns one brief into naming, UTMs and A/B variants, then runs Quebec and U.S. compliance checks that the launcher and compliance sign off. It was adopted across the team: faster launches, consistent naming and UTMs, and most of the common errors behind compliance rejections removed.</p>
             <div class="builder">
               <figure class="card case-figure">
                 <span class="meta">Mock with dummy fields. Built with AI-assisted coding, linked to Google Ads and Sheets via API</span>
@@ -85,9 +80,9 @@ const id = s.id;
                 <figcaption style="color:var(--blue-ink);font-weight:500;font-size:14px">Naming valid. Two A/B variants built. Compliance check signed off by the launcher and compliance.</figcaption>
               </figure>
               <div class="builder-stats">
-                <div class="card"><span class="stat-value num">22</span>colleagues used it</div>
-                <div class="card"><span class="stat-value num">~200</span>campaigns launched</div>
-                <div class="card"><span class="stat-value num">~12</span>working days saved a year (est.)</div>
+                <div class="card"><span class="stat-value">Team-wide</span>adopted across the team</div>
+                <div class="card"><span class="stat-value">Faster</span>launches, consistent naming and UTMs</div>
+                <div class="card"><span class="stat-value">Fewer</span>compliance rejections</div>
               </div>
             </div>
           </section>
@@ -133,10 +128,8 @@ const id = s.id;
               <div class="card tile"><span class="stat-value num">US$97</span><small>media cost per funded loan</small></div>
             </div>
             <figure class="card case-figure">
-              <figcaption class="chart-title">Funded gold loans per month: ~2.4× the bank’s prior volume</figcaption>
-              <div class="bar-row"><span>Before (bank estimate)</span><span class="bar-track"><span class="bar" style="width:36%"></span><strong class="num">~21 a month</strong></span></div>
-              <div class="bar-row"><span>During the campaign</span><span class="bar-track"><span class="bar bar-blue" style="width:86%"></span><strong class="num">~52 a month</strong></span></div>
-              <p class="chart-note">Before: ~127 loans in six months (bank estimate). During: 259 ad-traced loans in five months.</p>
+              <figcaption class="chart-title">How the 259 were counted</figcaption>
+              <p class="chart-note" style="margin:0">Every loan was traced from our lead form to a funded account in the bank’s monthly report. The bank’s earlier paid media, run by a sister agency, wasn’t traced the same way, so I don’t claim a lift multiple over it. US$ figures converted at LKR 320 = US$1.</p>
             </figure>
           </section>
           <section class="card callout" aria-labelledby="c-push">
@@ -173,7 +166,7 @@ const id = s.id;
           <section class="case-section" aria-labelledby="c3">
             <h2 id="c3"><span class="n">3</span>What moved</h2>
             <div class="tiles is-3">
-              <div class="tile is-lead"><span class="stat-value num">~11.7×</span><small>promo-code-tracked retail sales per ad dollar</small></div>
+              <div class="tile is-lead"><span class="stat-value num">~US$350K</span><small>sales tracked by creator promo codes</small></div>
               <div class="card tile"><span class="stat-value num">3.25%</span><small>Meta click-through rate</small></div>
               <div class="card tile"><span class="stat-value num">45%</span><small>YouTube view rate</small></div>
             </div>
@@ -237,8 +230,8 @@ const id = s.id;
     <aside class="card case-aside" aria-label="Project facts">
       {id === 'aegon' && (
         <>
-          <dl><dt>Employer</dt><dd>Aegon, insurance and investments</dd><dt>My role</dt><dd>Intermediate Channel Marketing Specialist (Paid Media)</dd><dt>When</dt><dd class="num">January 2025 to October 2026</dd><dt>Budget</dt><dd>Multi-million-dollar, co-managed with my team; I led LinkedIn, a seven-figure channel</dd><dt>Markets</dt><dd>Canada and the U.S.</dd></dl>
-          <div class="block"><b>What I owned</b><p>Tracking, CRM integration, LinkedIn lead, hands-on Google and Meta, and U.S. agency direction with my director.</p></div>
+          <dl><dt>Employer</dt><dd>Aegon, insurance and investments</dd><dt>My role</dt><dd>Intermediate Channel Marketing Specialist (Paid Media)</dd><dt>When</dt><dd class="num">January 2025 to October 2026</dd><dt>Budget</dt><dd>Confidential under NDA</dd><dt>Markets</dt><dd>Canada and the U.S.</dd></dl>
+          <div class="block"><b>What I owned</b><p>Tracking, CRM integration, co-managed LinkedIn, hands-on Google and Meta, and U.S. agency direction with my director.</p></div>
           <div class="block"><b>Also at Aegon</b><p>Designed the strategy, target account list, audiences and reporting for a LinkedIn account-based marketing program aimed at high-net-worth investors, measured on investment deposits.</p><p>Built budget pacing dashboards that nearly eliminated quarterly overspend; presented biweekly results to senior leadership.</p><p>Helped move most of our paid media processes from an external agency in-house, for greater control of our marketing, lower costs and more efficiency through automation and agentic workflows.</p></div>
         </>
       )}
