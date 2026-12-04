@@ -1,0 +1,110 @@
+---
+// Static chart cards: real figures drawn in HTML/SVG on a flat card (no 3D tilt,
+// per Andrew, 3 Dec 2026). Aegon charts show direction only, never figures; no NDA wording on the case page (Andrew, 3 Dec 2026).
+import Icon from '../v3/Icon.astro';
+const { kind, tilt = 'plain', size = 'md', label } = Astro.props;
+---
+<figure class={`c3d is-${tilt} is-${size}`} aria-label={label}>
+  <div class="c3d-card">
+    {kind === 'loop' && (
+      <>
+        <figcaption class="c3d-title">The CRM-to-bidding loop <span>Schematic · no real data</span></figcaption>
+        <div class="c3d-flow">
+          <span><b>Ad</b>Google · Meta · LinkedIn</span>
+          <i aria-hidden="true">→</i>
+          <span><b>Lead</b>Qualifying form</span>
+          <i aria-hidden="true">→</i>
+          <span class="is-blue"><b>HubSpot</b>Qualified · call · application</span>
+        </div>
+        <svg class="c3d-return" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M270 2 V20 Q270 30 260 30 H40 Q30 30 30 20 V8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/><path d="M24 12 30 3 36 12" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+        <p class="c3d-note">Lead stages return as offline conversions with values</p>
+      </>
+    )}
+    {kind === 'direction' && (
+      <>
+        <figcaption class="c3d-title">What moved <span>H2 2025 vs. H1 2026 · same spend</span></figcaption>
+        <ul class="c3d-dir">
+          <li><span class="arrow is-down"><Icon name="down" size={16} stroke={2} /></span>Cost per lead<em>down, at flat spend</em></li>
+          <li><span class="arrow"><Icon name="up" size={16} stroke={2} /></span>Qualified-lead rate<em>up</em></li>
+          <li><span class="arrow"><Icon name="up" size={16} stroke={2} /></span>Applications<em>up</em></li>
+          <li><span class="arrow"><Icon name="up" size={16} stroke={2} /></span>Meta Event Match Quality<em>up</em></li>
+        </ul>
+      </>
+    )}
+    {kind === 'builder' && (
+      <>
+        <figcaption class="c3d-title">The campaign builder <span>Mock · dummy fields</span></figcaption>
+        <div class="c3d-mock">
+          <span>Product<b>Sample Product A</b></span>
+          <span>Market<b>Region X</b></span>
+          <span>Campaign name<b>PRD-A_REG-X_LEAD</b></span>
+          <span>UTM source / medium<b>platform / paid</b></span>
+        </div>
+        <ul class="c3d-checks">
+          <li><Icon name="check" size={14} stroke={2} />Naming valid</li>
+          <li><Icon name="check" size={14} stroke={2} />A/B variants built</li>
+          <li><Icon name="check" size={14} stroke={2} />Compliance sign-off</li>
+        </ul>
+      </>
+    )}
+    {kind === 'split' && (
+      <>
+        <figcaption class="c3d-title">Budget re-split monthly <span>US$25K in total · Feb–Jun 2023</span></figcaption>
+        <ol class="c3d-steps">
+          {[['Feb', 'Launch'], ['Mar', 'Re-split'], ['Apr', 'Re-split'], ['May', 'Re-split'], ['Jun', 'Settled']].map(([m, s], i) => (
+            <li class={i === 4 ? 'is-key' : ''}><span class="dot"></span><b>{m}</b><small>{s}</small></li>
+          ))}
+        </ol>
+        <div class="c3d-split"><span class="is-meta" style="width:60%">Meta 60</span><span class="is-google" style="width:40%">Google 40</span></div>
+        <p class="c3d-note">Each month, budget moved to the sources whose leads became funded loans</p>
+      </>
+    )}
+    {kind === 'funded' && (
+      <>
+        <figcaption class="c3d-title">Traced through the lead form <span>Pan Asia Bank · 2023</span></figcaption>
+        <div class="c3d-stats">
+          <div class="is-lead"><b>259</b>funded gold loans</div>
+          <div><b>~US$500K</b>in funded loans</div>
+          <div><b>US$97</b>media per funded loan</div>
+        </div>
+      </>
+    )}
+    {kind === 'sales' && (
+      <>
+        <figcaption class="c3d-title">Budget vs. tracked sales <span>Godrej · relaunch quarter</span></figcaption>
+        <div class="c3d-bars">
+          <div><span class="bar" style="height:9%"></span><b>US$30K</b><small>paid media</small></div>
+          <div><span class="bar is-blue" style="height:100%"></span><b>~US$350K</b><small>promo-code sales</small></div>
+        </div>
+      </>
+    )}
+    {kind === 'roas' && (
+      <>
+        <figcaption class="c3d-title">Shopping + PMax <span>Petmart · Mar–Apr 2023 · US$5K</span></figcaption>
+        <div class="c3d-ratio">
+          <span class="spend">1</span><span class="ret">4</span>
+        </div>
+        <p class="c3d-legend"><span class="sw is-google"></span>Spend <span class="sw is-meta"></span>Return · 4:1 ROAS, platform-reported</p>
+      </>
+    )}
+    {kind === 'engagement' && (
+      <>
+        <figcaption class="c3d-title">Stopped the scroll <span>Godrej · 2023</span></figcaption>
+        <div class="c3d-rings">
+          <div><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16" /><circle class="val" cx="21" cy="21" r="16" stroke-dasharray="45 100.5" /></svg><b>45%</b><small>YouTube Shorts view rate</small></div>
+          <div><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16" /><circle class="val" cx="21" cy="21" r="16" stroke-dasharray="3.3 100.5" /></svg><b>3.25%</b><small>Meta click-through rate (all)</small></div>
+        </div>
+      </>
+    )}
+    {kind === 'event' && (
+      <>
+        <figcaption class="c3d-title">One date, four months of sales <span>Petmart × Sugar Beach</span></figcaption>
+        <div class="c3d-stats">
+          <div class="is-lead"><b>US$25K</b>in-store sales on event coupons</div>
+          <div><b>1,700</b>giveaway entries</div>
+          <div><b>+40%</b>paid sales, Mar–May vs. prior 3 months</div>
+        </div>
+      </>
+    )}
+  </div>
+</figure>

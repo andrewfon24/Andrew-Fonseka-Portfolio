@@ -4,11 +4,11 @@ Source of truth (27 November 2026): Andrew’s Drive masters, copied unchanged i
 - Résumé: `My Drive/Career Development/Resume/2026-11-27_Fonseka_Resume_Master-Design.pdf` → `Andrew_Fonseka_Resume.pdf`
 - Portfolio: `My Drive/Career Development/Portfolio/2026-11-27_Fonseka_Portfolio_Paid-Media.pdf` → `Andrew_Fonseka_Portfolio.pdf`
 
-The site’s wording in `src/content/v3.js`, `src/pages/index.astro` and `src/pages/case-studies/[slug].astro` follows these PDFs. Andrew confirmed on 26 November 2026 that the Aegon figures in them are cleared to share and that the PDFs keep his phone, location and availability.
+The site’s wording in `src/content/v4.js` (v3.js before the 3 Dec 2026 redesign), `src/pages/index.astro` and `src/pages/case-studies/[slug].astro` follows these PDFs. Andrew confirmed on 26 November 2026 that the Aegon figures in them are cleared to share and that the PDFs keep his phone, location and availability.
 
 ## Aegon results are confidential (3 December 2026)
 
-Andrew’s NDA covers Aegon’s results. On every page, PDF and profile, show them as direction only: cost per lead down at flat spend, qualified-lead rate up, applications up, Meta Event Match Quality up (H2 2025 vs. H1 2026, same spend), with the note that figures are confidential under his NDA. Never publish −15%, +17 pts, +22%, 2×, EMQ 5.5 or 7.0, 22 colleagues, ~200 campaigns, ~12 working days, 50+ products, 20–25 campaigns, multi-million-dollar budget or seven-figure LinkedIn channel. The builder is “adopted across the team”. Andrew co-managed LinkedIn. Older rows below that quote these figures are superseded.
+Andrew’s NDA covers Aegon’s results. On every page, PDF and profile, show them as direction only: cost per lead down at flat spend, qualified-lead rate up, applications up, Meta Event Match Quality up (H2 2025 vs. H1 2026, same spend), with the note that figures are confidential under his NDA only in the home page metrics note; the Aegon card has no NDA pill and the Aegon case page has no NDA wording (Andrew, 3 Dec 2026). Never publish −15%, +17 pts, +22%, 2×, EMQ 5.5 or 7.0, 22 colleagues, ~200 campaigns, ~12 working days, 50+ products, 20–25 campaigns, multi-million-dollar budget or seven-figure LinkedIn channel. The builder is “adopted across the team”. Andrew co-managed LinkedIn. Older rows below that quote these figures are superseded.
 
 Source of truth from 3 December 2026: Andrew’s new PDFs (`Andrew Fonseka paid media resume.pdf`, `Andrew Fonseka paid media portfolio.pdf`), copied unchanged to `public/documents/`. They also drop the Pan Asia “~2.4× prior volume” claim (the bank’s earlier media wasn’t traced the same way) and the Godrej “~11.7× per ad dollar” ratio.
 
@@ -49,7 +49,7 @@ Andrew chose these in an interview based on Scott Bair’s branding playbook (po
 | The one thing to remember | Measurement to the sale: CRM data connected to bidding, so platforms optimize for real customers. |
 | Hook (site) | “Most ad reports stop at the click. Mine start there.” |
 | One-liner | “Paid media measured to the sale, with the automation to run it at scale.” |
-| Career arc | “Each move added a layer.” Degree (Management and Digital Innovation, University of London, the program’s second cohort) set the direction; Enfection added execution; Kites Global added account ownership judged on sales; the MBA in Vancouver added the business lens; Aegon brought it together at scale in regulated financial services, with CRM measurement and automation. The About timeline stays as it is. |
+| Career arc | “Each move added a layer.” Degree (Management and Digital Innovation, University of London, the program’s second cohort) set the direction; Enfection added execution; Kites Global added account ownership judged on sales; the MBA in Vancouver added the business lens; Aegon brought it together at scale in regulated financial services, with CRM measurement and automation. Since 3 Dec 2026 the site timeline runs newest first and includes the BSc (University of London, September 2019 to June 2022, per Andrew’s 3 Dec screenshot). |
 | Automation on the site | Supporting proof in the hero one-liner, the “22 colleagues” metric and the Aegon story and case page (the hero builder sentence was removed on 27 Nov at Andrew’s request). No separate section. |
 | Visual signature | None for now; the unslop polish of 27 Nov stands. |
 

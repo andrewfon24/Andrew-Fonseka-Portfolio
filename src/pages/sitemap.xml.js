@@ -1,4 +1,4 @@
-import { stories } from "../content/v3.js";
+import { stories } from "../content/v4.js";
 export function GET() {
   const paths = ["/", ...stories.map((s) => `/case-studies/${s.id}/`)];
   return new Response(

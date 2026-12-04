@@ -1,7 +1,10 @@
 ---
+// Case studies as airbnb.tech-style article pages, told with Pixar's story spine:
+// Every day… One day… Because of that… Until finally… and the lesson for next time.
 import Site from '../../layouts/Site.astro';
 import Icon from '../../components/v3/Icon.astro';
-import { stories } from '../../content/v3.js';
+import Chart3D from '../../components/v4/Chart3D.astro';
+import { stories, caseUrl } from '../../content/v4.js';
 export function getStaticPaths() {
   return stories.map((s) => ({ params: { slug: s.id }, props: { s } }));
 }
@@ -10,262 +13,161 @@ const next = s.next && stories.find((x) => x.id === s.next.id);
 const id = s.id;
 ---
 <Site title={`${s.short}: ${s.title} | Andrew Fonseka`} description={s.description}>
-  <div class="wrap case-top">
-    <a class="pill pill-quiet" href="/#results"><Icon name="back" size={18} />All results</a>
-  </div>
-  <div class="wrap case-layout">
-    <article class="case-article">
-      <header>
-        <span class="chapter">Case study {s.number} of 4, {s.short}</span>
-        <h1>{s.title}</h1>
-        <p class="case-lede">{s.lede}</p>
-        <p class="meta">{s.meta}</p>
-      </header>
+  <header class="article-head">
+    <a class="crumb" href="/#results"><Icon name="back" size={16} />All case studies</a>
+    <ul class="tags" style="justify-content:center">{s.tags.map((t) => <li>{t}</li>)}</ul>
+    <h1>{s.title}</h1>
+    <p class="lede">{s.lede}</p>
+    <div class="byline">
+      <img src="/images/andrew-fonseka-240.webp" width="40" height="40" alt="" />
+      <span><b>Andrew Fonseka</b> · Case study {s.number} of 4 · {s.client}</span>
+    </div>
+  </header>
 
+  <div class="article-cover">
+    {id === 'aegon' && <div class="cover-inner"><Chart3D kind="loop" label="The CRM-to-bidding loop, schematic" /><Chart3D kind="direction" label="What moved, direction only" /></div>}
+    {id === 'panasia' && <div class="cover-inner"><figure class="photo-card"><img src={s.cover.src} width={s.cover.w} height={s.cover.h} alt={s.cover.alt} /></figure><Chart3D kind="funded" label="Pan Asia Bank results" /></div>}
+    {id === 'godrej' && <div class="cover-inner"><figure class="photo-card"><img src={s.cover.src} width={s.cover.w} height={s.cover.h} alt={s.cover.alt} /></figure><Chart3D kind="sales" label="Paid media budget vs. promo-code-tracked sales" /></div>}
+    {id === 'petmart' && <div class="cover-inner"><figure class="photo-card"><img src={s.cover.src} width={s.cover.w} height={s.cover.h} alt={s.cover.alt} /></figure><Chart3D kind="event" label="Petmart results" /></div>}
+  </div>
+
+  <div class="article-body">
+    <article class="prose">
       {id === 'aegon' && (
         <>
-          <section class="case-section" aria-labelledby="c1">
-            <h2 id="c1"><span class="n">1</span>Problem</h2>
-            <p>Insurance and investment products across three platforms, each counting leads its own way, so totals didn’t line up with HubSpot. The goal was leads that become applicants, not just form fills.</p>
-          </section>
-          <section class="case-section" aria-labelledby="c2">
-            <h2 id="c2"><span class="n">2</span>What I built</h2>
-            <div class="flow">
-              <div class="flow-box"><strong>Fix tracking</strong>GA4, server-side GTM, Enhanced Conversions, Meta CAPI. March to May 2026.</div>
-              <span class="flow-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
-              <div class="flow-box"><strong>Connect the CRM</strong>HubSpot stages (qualified lead, booked call, application) and their values fed value-based bidding; tested with Meta Conversion Lift.</div>
-              <span class="flow-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
-              <div class="flow-box is-blue"><strong>Fix the leads</strong>A/B-tested forms, a new post-submit page, no Meta Audience Network. June 2026.</div>
-            </div>
-            <figure class="card loop-figure" aria-label="The CRM-to-bidding loop" style="margin:0">
-              <div class="flow">
-                <div class="flow-box"><strong>Ad</strong>Google, Meta, LinkedIn</div>
-                <span class="flow-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
-                <div class="flow-box"><strong>Lead</strong>Form with qualifying questions</div>
-                <span class="flow-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
-                <div class="flow-box is-blue"><strong>HubSpot</strong>Qualified, booked call, application</div>
-              </div>
-              <div class="loop-return" aria-hidden="true"></div>
-              <figcaption>Lead stages return to each platform as offline conversions, so bidding looks for people who resemble applicants</figcaption>
-            </figure>
-            <figure class="card case-figure">
-              <figcaption class="chart-title">Meta Event Match Quality</figcaption>
-              <p style="margin:0;color:var(--ink);font-weight:500">Up after the tracking rebuild.</p>
-              <p class="chart-note">Platform conversions now reconcile with HubSpot.</p>
-            </figure>
-          </section>
-          <section class="case-section" aria-labelledby="c3">
-            <h2 id="c3"><span class="n">3</span>What moved</h2>
-            <div class="tiles">
-              <div class="tile is-lead"><span class="stat-value">Down</span><small>cost per lead, at flat spend</small></div>
-              <div class="card tile"><span class="stat-value">Up</span><small>qualified-lead rate</small></div>
-              <div class="card tile"><span class="stat-value">Up</span><small>applications</small></div>
-              <div class="card tile"><span class="stat-value">Up</span><small>Meta Event Match Quality</small></div>
-            </div>
-            <p>The A/B test winner, a new lead form, clearly beat the old one on qualified-lead rate. Meta Conversion Lift showed real incremental leads, but Meta over-credited low-intent placements.</p>
-            <p class="chart-note">H2 2025 vs. H1 2026, same spend. Aegon’s figures are confidential under my NDA, so results are shown as direction only. I’m glad to walk through the method in an interview.</p>
-          </section>
-          <section class="case-section" aria-labelledby="c-builder">
-            <h2 id="c-builder">The campaign builder the whole team adopted</h2>
-            <p>Hand-built launches meant inconsistent names and UTMs, and slow manual compliance checks. I built a Google Apps Script campaign builder with AI-assisted coding, linked to Google Ads and Sheets via API. It turns one brief into naming, UTMs and A/B variants, then runs Quebec and U.S. compliance checks that the launcher and compliance sign off. It was adopted across the team: faster launches, consistent naming and UTMs, and most of the common errors behind compliance rejections removed.</p>
-            <div class="builder">
-              <figure class="card case-figure">
-                <span class="meta">Mock with dummy fields. Built with AI-assisted coding, linked to Google Ads and Sheets via API</span>
-                <div class="mock">
-                  <span>Product<span>Sample Product A</span></span>
-                  <span>Market<span>Region X</span></span>
-                  <span>Campaign name<span>PRD-A_REG-X_LEAD_2026</span></span>
-                  <span>UTM source / medium<span>platform / paid</span></span>
-                </div>
-                <figcaption style="color:var(--blue-ink);font-weight:500;font-size:14px">Naming valid. Two A/B variants built. Compliance check signed off by the launcher and compliance.</figcaption>
-              </figure>
-              <div class="builder-stats">
-                <div class="card"><span class="stat-value">Team-wide</span>adopted across the team</div>
-                <div class="card"><span class="stat-value">Faster</span>launches, consistent naming and UTMs</div>
-                <div class="card"><span class="stat-value">Fewer</span>compliance rejections</div>
-              </div>
-            </div>
-          </section>
-          <section class="callout is-pale" aria-labelledby="c4">
-            <h2 id="c4" style="font-size:24px;display:flex;align-items:center;gap:12px"><span class="n" style="display:inline-flex;width:30px;height:30px;border-radius:8px;background:var(--blue);color:var(--white);align-items:center;justify-content:center;font-size:15px;font-family:var(--text)">4</span>Next time</h2>
-            <p>Connect CRM stages and server-side tracking before scaling spend, and move to value-based bidding sooner, so Google and Meta favour high-value investment prospects over small policy inquiries.</p>
-          </section>
+          <h2><span class="spine">Every day</span>Three platforms, three different lead counts.</h2>
+          <p>Aegon sells insurance and investment products in Canada and the U.S. Every day, Google, Meta and LinkedIn each reported their own number of leads. None of them lined up with HubSpot, where the sales team actually worked.</p>
+          <p>Here’s why that matters. You can’t optimize for applicants if the platforms can’t see them. They were doing exactly what we asked: finding form fills.</p>
+          <h2><span class="spine">One day</span>The goal changed from leads to applicants.</h2>
+          <p class="pull">Not more leads. Leads that become applicants.</p>
+          <p>That one shift changed the job. First, make the numbers match. Then make them grow.</p>
+          <h2><span class="spine">Because of that</span>I fixed the leads, the count and the feedback loop.</h2>
+          <div class="steps3">
+            <div><small>From January 2026</small><b>Fix the leads</b>Tighter targeting, high-intent lead forms, and no more Meta Audience Network.</div>
+            <div><small>March to May 2026</small><b>Fix tracking</b>GA4, server-side GTM, Enhanced Conversions and Meta CAPI.</div>
+            <div><small>Then</small><b>Connect the CRM</b>HubSpot stages (qualified lead, booked call, application) imported as offline conversions with stage-based values.</div>
+          </div>
+          <p>Value-based bidding started favouring applications over form fills. A Meta Conversion Lift test with CRM data told us something useful: <strong>Meta drove real incremental leads, but over-credited low-intent placements.</strong> That pointed the budget in the right direction.</p>
+          <h2><span class="spine">And then</span>I took the busywork off the team.</h2>
+          <p>Hand-built launches meant inconsistent names and UTMs, and slow manual compliance checks. So I built a campaign builder in Google Apps Script with AI-assisted coding, linked to Google Ads and Sheets via API. One brief in; naming, UTMs, A/B variants and Quebec and U.S. compliance checks out, signed off by the launcher and compliance.</p>
+          <p>It was adopted across the team: <strong>faster launches, consistent naming and UTMs, and most of the common errors behind compliance rejections removed.</strong></p>
+          <div class="figure-row is-one"><Chart3D kind="builder" label="Campaign builder mock with dummy fields" /></div>
+          <h2><span class="spine">Until finally</span>Cheaper leads, and better ones.</h2>
+          <p>Comparing H2 2025 with H1 2026 at the same spend: <strong>cost per lead went down</strong>, while the <strong>qualified-lead rate, applications and Meta Event Match Quality went up</strong>. In the A/B test, the new lead form clearly beat the old one on qualified-lead rate.</p>
+          <div class="lesson">
+            <h2><span class="spine">What I’d do next time</span>Connect the CRM before scaling spend.</h2>
+            <p>I’d connect CRM stages and server-side tracking before scaling spend, and move to value-based bidding sooner, so Google and Meta favour high-value investment prospects over small policy inquiries.</p>
+          </div>
         </>
       )}
 
       {id === 'panasia' && (
         <>
-          <figure class="creative">
-            <img src="/images/campaigns/gold2cash.webp" width="554" height="554" alt="Gold2Cash ad for Pan Asia Bank: gold jewellery on a cobwebbed stand under the headline Make your gold work for you" style="max-width:560px" />
-            <figcaption><b>The insight:</b> gold kept at home earns nothing. The cobwebs say it before the headline does.</figcaption>
-          </figure>
-          <section class="case-section" aria-labelledby="c1">
-            <h2 id="c1"><span class="n">1</span>Problem</h2>
-            <p>The bank needed funded gold loans. Cost per lead was the easy scoreboard, but a lead isn’t a loan.</p>
-          </section>
-          <section class="case-section" aria-labelledby="c2">
-            <h2 id="c2"><span class="n">2</span>What I built</h2>
-            <p>I launched on a US$25,000 budget, then re-split it every month toward the channel whose leads became funded loans, using the bank’s sales feedback.</p>
-            <figure class="card case-figure" aria-label="Budget decisions by month">
-              <ol class="timeline-h" style="grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0">
-                <li><span class="dot"></span><span class="when">February</span><strong>Launch</strong><span>US$25K</span></li>
-                <li><span class="dot"></span><span class="when">March</span><strong>Re-split</strong><span>To funded loans</span></li>
-                <li><span class="dot"></span><span class="when">April</span><strong>Re-split</strong><span>To funded loans</span></li>
-                <li><span class="dot"></span><span class="when">May</span><strong>Re-split</strong><span>To funded loans</span></li>
-                <li><span class="dot is-key"></span><span class="when">June</span><strong>Settled</strong><span>60/40 Meta/Google</span></li>
-              </ol>
-            </figure>
-            <figure class="card case-figure">
-              <figcaption class="chart-title">Where the budget settled</figcaption>
-              <div class="split"><span style="flex:60;background:var(--blue);color:var(--white)">Meta 60%</span><span style="flex:40;background:var(--pale-2);color:var(--ink);justify-content:flex-end">Google 40%</span></div>
-            </figure>
-          </section>
-          <section class="case-section" aria-labelledby="c3">
-            <h2 id="c3"><span class="n">3</span>What moved</h2>
-            <div class="tiles is-3">
-              <div class="tile is-lead"><span class="stat-value num">259</span><small>funded gold loans, traced through the lead form</small></div>
-              <div class="card tile"><span class="stat-value num">~US$500K</span><small>in funded loans</small></div>
-              <div class="card tile"><span class="stat-value num">US$97</span><small>media cost per funded loan</small></div>
-            </div>
-            <figure class="card case-figure">
-              <figcaption class="chart-title">How the 259 were counted</figcaption>
-              <p class="chart-note" style="margin:0">Every loan was traced from our lead form to a funded account in the bank’s monthly report. The bank’s earlier paid media, run by a sister agency, wasn’t traced the same way, so I don’t claim a lift multiple over it. US$ figures converted at LKR 320 = US$1.</p>
-            </figure>
-          </section>
-          <section class="card callout" aria-labelledby="c-push">
-            <h2 id="c-push" style="font-size:22px">The pushback</h2>
-            <p>The bank asked why our cost per lead was so high. I showed cheaper leads weren’t becoming loans and held the targeting. Within weeks, quality leads were converting.</p>
-          </section>
-          <section class="callout is-pale" aria-labelledby="c4">
-            <h2 id="c4" style="font-size:24px">Next time</h2>
-            <p>Swap monthly manual sales reports for an automated CRM-to-ad-platform upload (even a scheduled Zapier job), cutting the loop from weeks to days.</p>
-          </section>
+          <h2><span class="spine">Every day</span>Gold sat in drawers, earning nothing.</h2>
+          <p>In Sri Lanka, many families keep their gold jewellery at home. Every day it stays in a drawer, it earns nothing. Pan Asia Bank’s Gold2Cash loans turn that gold into working money, and the bank needed more of those loans funded.</p>
+          <p class="pull">The insight: gold kept at home earns nothing. The cobwebs say it before the headline does.</p>
+          <h2><span class="spine">One day</span>The bank asked why our leads cost so much.</h2>
+          <p>A few weeks in, the bank asked a fair question: why was our cost per lead so high? Cost per lead was the easy scoreboard. But a lead isn’t a loan.</p>
+          <p>I could have cut the price. Instead, <strong>I showed them cheaper leads weren’t becoming loans, and held the targeting.</strong> Within weeks, quality leads were converting.</p>
+          <h2><span class="spine">Because of that</span>The budget followed the loans, not the leads.</h2>
+          <p>Each month, the bank’s sales report showed which leads became funded loans. I re-split the US$25K budget toward the sources that funded, and by June it settled at 60/40 Meta to Google.</p>
+          <div class="figure-row is-one"><Chart3D kind="split" label="Monthly budget re-split, settled 60/40 Meta to Google" /></div>
+          <h2><span class="spine">Until finally</span>259 funded loans, at US$97 each.</h2>
+          <p><strong>259 funded gold loans</strong>, traced through the lead form, worth <strong>~US$500K</strong> in funded loans, at <strong>US$97 of media per funded loan</strong>.</p>
+          <p class="source">How the 259 were counted: every loan was traced from our lead form to a funded account in the bank’s monthly report. The bank’s earlier paid media, run by a sister agency, wasn’t traced the same way, so I don’t claim a lift multiple over it. US$ figures converted at LKR 320 = US$1.</p>
+          <div class="lesson">
+            <h2><span class="spine">What I’d do next time</span>Cut the feedback loop from weeks to days.</h2>
+            <p>The monthly sales report worked, but it was slow. I’d swap it for an automated CRM-to-ad-platform upload (even a scheduled Zapier job), so the budget could follow funded loans within days, not weeks.</p>
+          </div>
         </>
       )}
 
       {id === 'godrej' && (
         <>
-          <figure class="creative">
-            <img src="/images/campaigns/godrej.webp" width="800" height="800" alt="Godrej Expert Rich Crème ad: a pixelated Error 404 with the line Sorry, no grey hair found" style="max-width:560px" />
-            <figcaption><b>The insight:</b> “zero grey hair” gets scrolled past. A 404 joke gets stopped for, and makes the same promise.</figcaption>
-          </figure>
-          <section class="case-section" aria-labelledby="c1">
-            <h2 id="c1"><span class="n">1</span>Problem</h2>
-            <p>A hair colour launch on one of India’s most crowded beauty shelves, where every brand already promises full grey coverage.</p>
-          </section>
-          <section class="case-section" aria-labelledby="c2">
-            <h2 id="c2"><span class="n">2</span>What I built</h2>
-            <div class="flow">
-              <div class="flow-box"><strong>Concept</strong>“Error 404,” developed with the team</div>
-              <span class="flow-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
-              <div class="flow-box"><strong>30 creators</strong>Their own posts became the ads, each with a promo code</div>
-              <span class="flow-arrow" aria-hidden="true"><Icon name="arrow" size={16} /></span>
-              <div class="flow-box is-blue"><strong>Amplify</strong>I ran Meta and YouTube: targeting, placements, US$30K</div>
-            </div>
-          </section>
-          <section class="case-section" aria-labelledby="c3">
-            <h2 id="c3"><span class="n">3</span>What moved</h2>
-            <div class="tiles is-3">
-              <div class="tile is-lead"><span class="stat-value num">~US$350K</span><small>sales tracked by creator promo codes</small></div>
-              <div class="card tile"><span class="stat-value num">3.25%</span><small>Meta click-through rate</small></div>
-              <div class="card tile"><span class="stat-value num">45%</span><small>YouTube view rate</small></div>
-            </div>
-            <figure class="card case-figure">
-              <figcaption class="chart-title">Paid media budget vs. launch-quarter sales tracked by creator promo codes</figcaption>
-              <div class="bar-row"><span>Paid media budget</span><span class="bar-track"><span class="bar" style="width:8%"></span><strong class="num">US$30K</strong></span></div>
-              <div class="bar-row"><span>Tracked sales</span><span class="bar-track"><span class="bar bar-blue" style="width:86%"></span><strong class="num">~US$350K</strong></span></div>
-              <p class="chart-note">Each creator had a unique promo code redeemed at retailers, so sales trace back to the paid campaign.</p>
-            </figure>
-          </section>
-          <section class="callout is-pale" aria-labelledby="c4">
-            <h2 id="c4" style="font-size:24px">Next time</h2>
+          <h2><span class="spine">Every day</span>Every brand promised the same thing.</h2>
+          <p>Godrej was relaunching its revamped Expert Rich Crème hair colour lineup (new shades and new packs) on one of India’s most crowded beauty shelves. Every brand there already promised full grey coverage.</p>
+          <h2><span class="spine">One day</span>We stopped promising and told a joke.</h2>
+          <p class="pull">“Zero grey hair” gets scrolled past. “Error 404: grey hair not found” gets stopped for, and makes the same promise.</p>
+          <h2><span class="spine">Because of that</span>30 creators made the joke their own.</h2>
+          <div class="steps3">
+            <div><small>Concept</small><b>“Error 404”</b>Developed with the team.</div>
+            <div><small>Creators</small><b>30 creators</b>Their own posts became the ads, each with a unique promo code.</div>
+            <div><small>Amplify</small><b>Paid strategy</b>I set the paid strategy and ran Meta and YouTube targeting on US$30K of media.</div>
+          </div>
+          <div class="figure-row is-one"><Chart3D kind="engagement" label="YouTube Shorts view rate and Meta click-through rate" /></div>
+          <h2><span class="spine">Until finally</span>~US$350K in tracked sales, on US$30K of media.</h2>
+          <p>Creator promo codes tracked <strong>~US$350K in relaunch-quarter e-commerce sales</strong>, with a <strong>3.25% Meta click-through rate (all)</strong> and a <strong>45% YouTube Shorts view rate</strong>.</p>
+          <p class="source">Source: client CRM (partial access); Nykaa, Amazon, Flipkart, Blinkit, Zepto. Codes ran in creators’ organic posts and our ads, so these sales aren’t paid-media-only. Creator fees were paid separately.</p>
+          <div class="lesson">
+            <h2><span class="spine">What I’d do next time</span>Catch the buyers who never used a code.</h2>
             <p>Promo codes only caught buyers who used them. I’d add retargeting with retailer and quick-commerce links for high-intent viewers, plus a holdout test to measure the full lift.</p>
-          </section>
+          </div>
         </>
       )}
 
       {id === 'petmart' && (
         <>
-          <figure class="creative">
-            <img src="/images/campaigns/petmart.webp" width="640" height="800" alt="Petmart and Sugar Beach Valentine’s ad: a golden retriever in a heart collar under the headline Pawfect Partner" style="max-width:480px" />
-            <figcaption><b>The insight:</b> pet owners don’t want to leave the dog at home on date night.</figcaption>
-          </figure>
-          <section class="case-section" aria-labelledby="c1">
-            <h2 id="c1"><span class="n">1</span>Problem</h2>
-            <p>Grow Petmart’s audience and in-store sales around Valentine’s Day, when every brand is talking about love.</p>
-          </section>
-          <section class="case-section" aria-labelledby="c2">
-            <h2 id="c2"><span class="n">2</span>What I built</h2>
-            <figure class="card case-figure" aria-label="Campaign timeline">
-              <ol class="timeline-h" style="grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0">
-                <li><span class="dot"></span><span class="when">January</span><strong>Giveaway</strong><span>3.5 weeks, organic</span></li>
-                <li><span class="dot is-key"></span><span class="when">February 14</span><strong>The event</strong><span>Sugar Beach terrace, coupons handed out</span></li>
-                <li><span class="dot"></span><span class="when">Late February</span><strong>Paid ads</strong><span>2 weeks, US$500, event coverage</span></li>
-                <li><span class="dot"></span><span class="when">March to April</span><strong>Always-on</strong><span>Shopping and Performance Max</span></li>
-              </ol>
-            </figure>
-            <p>For the always-on phase I built the Merchant Center feed and split Shopping and Performance Max by new and returning customers.</p>
-          </section>
-          <section class="case-section" aria-labelledby="c3">
-            <h2 id="c3"><span class="n">3</span>What moved</h2>
-            <div class="tiles is-3">
-              <div class="tile is-lead"><span class="stat-value num">US$25K</span><small>in-store sales tracked by event coupon codes</small></div>
-              <div class="card tile"><span class="stat-value num">1,700</span><small>giveaway entries</small></div>
-              <div class="card tile"><span class="stat-value num">4:1</span><small>ROAS on Shopping and Performance Max, March to April</small></div>
-            </div>
-            <figure class="card case-figure">
-              <figcaption class="chart-title">New followers during the giveaway</figcaption>
-              <div class="bar-row"><span>Instagram</span><span class="bar-track"><span class="bar bar-blue" style="width:84%"></span><strong class="num">+1.2K</strong></span></div>
-              <div class="bar-row"><span>Facebook</span><span class="bar-track"><span class="bar" style="width:67%"></span><strong class="num">+965</strong></span></div>
-            </figure>
-          </section>
-          <section class="callout is-pale" aria-labelledby="c4">
-            <h2 id="c4" style="font-size:24px">Next time</h2>
+          <h2><span class="spine">Every day</span>Every brand talks about love in February.</h2>
+          <p>Petmart was a new client. The brief: grow its audience and sales around Valentine’s Day, when every brand is talking about love, then build an e-commerce engine that lasts past it.</p>
+          <h2><span class="spine">One day</span>We noticed who was left out of date night.</h2>
+          <p class="pull">Pet owners don’t want to leave the dog at home on date night.</p>
+          <p>So we partnered with Sugar Beach and invited the dog.</p>
+          <h2><span class="spine">Because of that</span>One date became four months of sales.</h2>
+          <div class="steps3">
+            <div><small>January</small><b>Giveaway + rebuild</b>3.5 weeks organic; feed, account setup and A/B tests.</div>
+            <div><small>Feb 14 and late Feb</small><b>The event, then paid</b>Coupons handed out on the terrace; two weeks of paid event coverage on US$500.</div>
+            <div><small>March to May</small><b>Always-on</b>Shopping and Performance Max, split by new vs. returning customers.</div>
+          </div>
+          <div class="figure-row is-one"><Chart3D kind="roas" label="Shopping and Performance Max ROAS" /></div>
+          <h2><span class="spine">Until finally</span>4:1 ROAS, and sales up 40%.</h2>
+          <p><strong>4:1 ROAS</strong> on Shopping and Performance Max (platform-reported, US$5K, March to April) and <strong>paid sales up 40%</strong> (March to May vs. the prior three months). Event coupons tracked <strong>US$25K in in-store sales</strong> (February to May), the giveaway drew <strong>1,700 entries</strong>, and we gained 1.2K Instagram and 965 Facebook followers.</p>
+          <div class="lesson">
+            <h2><span class="spine">What I’d do next time</span>Turn 1,700 entrants into a customer list.</h2>
             <p>Coupon codes tracked the event’s sales, but the 1,700 entrants left no data trail. I’d gate entry behind an email or SMS opt-in with a first-purchase code, turning entrants into a customer list I could retarget.</p>
-          </section>
+          </div>
         </>
       )}
     </article>
 
-    <aside class="card case-aside" aria-label="Project facts">
+    <aside class="facts" aria-label="Project facts">
       {id === 'aegon' && (
         <>
-          <dl><dt>Employer</dt><dd>Aegon, insurance and investments</dd><dt>My role</dt><dd>Intermediate Channel Marketing Specialist (Paid Media)</dd><dt>When</dt><dd class="num">January 2025 to October 2026</dd><dt>Budget</dt><dd>Confidential under NDA</dd><dt>Markets</dt><dd>Canada and the U.S.</dd></dl>
-          <div class="block"><b>What I owned</b><p>Tracking, CRM integration, co-managed LinkedIn, hands-on Google and Meta, and U.S. agency direction with my director.</p></div>
-          <div class="block"><b>Also at Aegon</b><p>Designed the strategy, target account list, audiences and reporting for a LinkedIn account-based marketing program aimed at high-net-worth investors, measured on investment deposits.</p><p>Built budget pacing dashboards that nearly eliminated quarterly overspend; presented biweekly results to senior leadership.</p><p>Helped move most of our paid media processes from an external agency in-house, for greater control of our marketing, lower costs and more efficiency through automation and agentic workflows.</p></div>
+          <dl><div><dt>Employer</dt><dd>Aegon, insurance and investments</dd></div><div><dt>My role</dt><dd>Intermediate Channel Marketing Specialist (Paid Media)</dd></div><div><dt>When</dt><dd class="num">January 2025 to October 2026</dd></div><div><dt>Markets</dt><dd>Canada and the U.S.</dd></div><div><dt>Platforms</dt><dd>Google, Meta and LinkedIn</dd></div></dl>
+          <div class="block"><b>What I owned</b><p>Tracking, CRM integration, co-managed LinkedIn, hands-on Google and Meta, U.S. agency direction with my director, and the campaign builder.</p></div>
+          <div class="block"><b>Also at Aegon</b><p>Designed a LinkedIn ABM program for high-net-worth investors: strategy, target accounts, audiences and reporting.</p><p>Built budget pacing dashboards that nearly eliminated quarterly overspend; reported biweekly to senior leadership.</p><p>With my director, managed the U.S. agency and moved most paid media work in-house using automation and agentic workflows.</p></div>
         </>
       )}
       {id === 'panasia' && (
         <>
-          <dl><dt>Client</dt><dd>Pan Asia Bank, Gold2Cash gold loans</dd><dt>Agency</dt><dd>Kites Global</dd><dt>When</dt><dd class="num">February to June 2023</dd><dt>Budget</dt><dd class="num">US$25,000</dd><dt>Channels</dt><dd>Meta and Google</dd></dl>
+          <dl><div><dt>Client</dt><dd>Pan Asia Bank, Gold2Cash gold loans</dd></div><div><dt>Agency</dt><dd>Kites Global</dd></div><div><dt>When</dt><dd class="num">February to June 2023</dd></div><div><dt>Budget</dt><dd class="num">US$25,000</dd></div><div><dt>Channels</dt><dd>Meta and Google</dd></div></dl>
           <div class="block"><b>Credits</b><p>Concept and paid media: Andrew. Design: Kites Global design team.</p></div>
         </>
       )}
       {id === 'godrej' && (
         <>
-          <dl><dt>Client</dt><dd>Godrej Expert Rich Crème, India launch</dd><dt>Agency</dt><dd>Kites Global</dd><dt>When</dt><dd class="num">2023</dd><dt>Budget</dt><dd class="num">US$30,000 paid media</dd><dt>Channels</dt><dd>Meta and YouTube</dd></dl>
-          <div class="block"><b>Credits</b><p>Paid media (Meta, YouTube), targeting and placements: Andrew. Strategy with the team. Creator selection: a colleague. Design: Kites Global.</p></div>
+          <dl><div><dt>Client</dt><dd>Godrej Expert Rich Crème, India relaunch</dd></div><div><dt>Agency</dt><dd>Kites Global</dd></div><div><dt>When</dt><dd class="num">2023</dd></div><div><dt>Budget</dt><dd class="num">US$30,000 paid media</dd></div><div><dt>Channels</dt><dd>Meta and YouTube</dd></div></dl>
+          <div class="block"><b>Credits</b><p>Paid strategy (refined with the team), Meta and YouTube targeting and placements: Andrew. Creator selection: a colleague. Design: Kites Global.</p></div>
         </>
       )}
       {id === 'petmart' && (
         <>
-          <dl><dt>Client</dt><dd>Petmart × Sugar Beach</dd><dt>Agency</dt><dd>Kites Global</dd><dt>When</dt><dd class="num">January to April 2023</dd><dt>Channels</dt><dd>Instagram, Facebook and Google</dd></dl>
+          <dl><div><dt>Client</dt><dd>Petmart × Sugar Beach</dd></div><div><dt>Agency</dt><dd>Kites Global</dd></div><div><dt>When</dt><dd class="num">January to May 2023</dd></div><div><dt>Channels</dt><dd>Instagram, Facebook and Google</dd></div></dl>
           <div class="block"><b>Credits</b><p>Concept, partnership, social and paid media: Andrew. Design: Kites Global design team.</p></div>
         </>
       )}
     </aside>
   </div>
 
-  <nav class="wrap" aria-label="Next story">
+  <nav class="next-card" aria-label="Next story">
     {next ? (
-      <a class="card next-story" href={`/case-studies/${next.id}/`}>
-        <span><span class="meta">Next: {s.next.teaser}</span><b>{next.short}: {next.title}</b></span>
-        <span class="pill pill-line">Read the story<Icon name="arrow" size={18} /></span>
+      <a href={caseUrl(next.id)}>
+        <span><span class="eyebrow">Next: {s.next.teaser}</span><b>{next.short}: {next.title}</b></span>
+        <span class="go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
       </a>
     ) : (
-      <a class="card next-story" href="/#approach">
-        <span><span class="meta">That’s all four stories</span><b>See the approach behind them</b></span>
-        <span class="pill pill-line">Approach<Icon name="arrow" size={18} /></span>
+      <a href="/#approach">
+        <span><span class="eyebrow">That’s all four stories</span><b>See the loop behind them</b></span>
+        <span class="go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
       </a>
     )}
   </nav>
